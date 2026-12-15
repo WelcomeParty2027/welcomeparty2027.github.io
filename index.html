@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- 基本設定・外部フォント読み込み（ページタイトルやGoogle Fontsの設定） -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome 2027 | Info Tech Portal</title>
@@ -9,19 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   
   <style>
+    /* 1. テーマカラー・フォントの変数定義（サイト全体の配色やフォントを変えたいときはここを編集） */
     :root {
-      --bg-main: #0d1117;
-      --bg-card: #161b22;
-      --bg-hover: #1f242c;
-      --border-color: #30363d;
-      --text-main: #e6edf3;
-      --text-muted: #8b949e;
-      --accent-green: #00ff88;
-      --accent-cyan: #38bdf8;
-      --font-mono: 'JetBrains Mono', monospace;
-      --font-sans: 'Noto Sans JP', sans-serif;
+      --bg-main: #ffffff;          /* ページ全体の背景色（白） */
+      --bg-card: #f6f8fa;          /* カードやウィンドウの背景色 */
+      --bg-hover: #eef2f6;         /* マウスを乗せたときの背景色 */
+      --border-color: #d0d7de;     /* 枠線の色 */
+      --text-main: #1f2328;        /* メインの文字色 */
+      --text-muted: #59636e;       /* 補足説明などの薄い文字色 */
+      --accent-green: #059669;     /* メインのアクセントカラー（緑） */
+      --accent-cyan: #0284c7;      /* サブのアクセントカラー（青） */
+      --font-mono: 'JetBrains Mono', monospace; /* 英語・コード用フォント */
+      --font-sans: 'Noto Sans JP', sans-serif;  /* 日本語用フォント */
     }
 
+    /* 2. リセットCSS・ページ全体の基本レイアウト（ブラウザ標準の余白リセット、背景のドット模様、横幅指定） */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -29,30 +32,31 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: smooth; /* ページ内リンクをクリックしたときに滑らかにスクロール */
     }
 
     body {
       background-color: var(--bg-main);
-      background-image: radial-gradient(#30363d 1px, transparent 1px);
+      background-image: radial-gradient(#d0d7de 1px, transparent 1px); /* 背景のドット柄 */
       background-size: 24px 24px;
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.7;
     }
 
+    /* コンテンツの最大横幅と左右の余白を揃える共通クラス */
     .container {
       max-width: 960px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ナビゲーションバー */
+    /* 3. ヘッダー（上部ナビゲーションバー）の装飾（画面スクロール時も上部に固定追従するメニュー） */
     .navbar {
       position: sticky;
       top: 0;
-      background-color: rgba(13, 17, 23, 0.85);
-      backdrop-filter: blur(8px);
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px); /* 背景をすりガラス風にぼかす */
       border-bottom: 1px solid var(--border-color);
       z-index: 100;
     }
@@ -72,7 +76,7 @@
       font-size: 1.1rem;
     }
 
-    /* ロゴの < と /> をCSSで付与 */
+    /* ロゴの前後にある < と /> の記号をCSSで自動付与 */
     .logo::before {
       content: "<";
     }
@@ -93,7 +97,7 @@
       color: var(--accent-cyan);
     }
 
-    /* ヒーローセクション */
+    /* 4. ヒーローセクション（ターミナル風メインビジュアル）の装飾 */
     .hero {
       padding: 64px 0 40px;
     }
@@ -103,11 +107,12 @@
       border: 1px solid var(--border-color);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(31, 35, 40, 0.08);
     }
 
+    /* ウィンドウ上部のバーと赤・黄・緑の丸ボタン */
     .terminal-header {
-      background-color: #21262d;
+      background-color: #eaeef2;
       padding: 10px 16px;
       display: flex;
       align-items: center;
@@ -131,6 +136,7 @@
       margin-left: 8px;
     }
 
+    /* ウィンドウ内のテキスト・カーソル点滅アニメーション */
     .terminal-body {
       padding: 32px;
     }
@@ -151,11 +157,12 @@
     .hero-title {
       font-family: var(--font-mono);
       font-size: clamp(2rem, 5vw, 3rem);
-      color: #ffffff;
+      color: var(--text-main);
       margin-bottom: 16px;
       min-height: 1.3em;
     }
 
+    /* タイトル末尾の「_」を点滅させるアニメーション */
     .cursor {
       color: var(--accent-green);
       animation: blink 1s step-end infinite;
@@ -171,6 +178,7 @@
       font-size: 1rem;
     }
 
+    /* ターミナル内のボタンデザイン */
     .hero-actions {
       display: flex;
       gap: 16px;
@@ -189,23 +197,23 @@
 
     .btn-primary {
       background-color: var(--accent-green);
-      color: #0d1117;
+      color: #ffffff;
     }
 
-    /* ボタン末尾の > をCSSで付与 */
+    /* ボタン右端の > 記号をCSSで自動付与 */
     .btn-primary::after {
       content: " >";
     }
 
     .btn-primary:hover {
-      background-color: #00cc6d;
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+      background-color: #047857;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
     }
 
     .btn-secondary {
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      background-color: transparent;
+      background-color: #ffffff;
     }
 
     .btn-secondary:hover {
@@ -213,7 +221,7 @@
       color: var(--accent-cyan);
     }
 
-    /* 共通セクション */
+    /* 5. 各セクション共通の見出し・余白設定 */
     .section {
       padding: 48px 0;
     }
@@ -229,10 +237,10 @@
       color: var(--accent-green);
     }
 
-    /* カードグリッド */
+    /* 6. 概要セクション（01. ABOUT_US）のカードレイアウト */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* 画面幅に応じて自動折り返し */
       gap: 20px;
     }
 
@@ -245,7 +253,7 @@
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-4px); /* ホバー時に少し浮き上がる */
       border-color: var(--accent-cyan);
     }
 
@@ -254,7 +262,7 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       color: var(--accent-cyan);
-      background-color: rgba(56, 189, 248, 0.1);
+      background-color: rgba(2, 132, 199, 0.1);
       padding: 2px 8px;
       border-radius: 4px;
       margin-bottom: 12px;
@@ -270,7 +278,7 @@
       color: var(--text-muted);
     }
 
-    /* タブ切り替えUI */
+    /* 7. スケジュールセクション（02. SCHEDULE）のタブ切り替えUI */
     .tab-buttons {
       display: flex;
       gap: 8px;
@@ -297,17 +305,20 @@
       border-color: var(--text-muted);
     }
 
+    /* 選択中（active）のタブボタンの見た目 */
     .tab-btn.active {
-      background-color: rgba(0, 255, 136, 0.12);
+      background-color: rgba(5, 150, 105, 0.1);
       color: var(--accent-green);
       border-color: var(--accent-green);
       font-weight: 700;
     }
 
+    /* 非選択のタブ中身は非表示にする */
     .tab-panel {
       display: none;
     }
 
+    /* 選択中（active）のタブ中身だけ表示する */
     .tab-panel.active {
       display: flex;
       flex-direction: column;
@@ -320,6 +331,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* スケジュール1行ごとのデザイン */
     .schedule-item {
       display: flex;
       align-items: center;
@@ -351,12 +363,12 @@
       font-size: 0.75rem;
       padding: 3px 8px;
       border-radius: 4px;
-      background-color: rgba(0, 255, 136, 0.1);
+      background-color: rgba(5, 150, 105, 0.1);
       color: var(--accent-green);
-      border: 1px solid rgba(0, 255, 136, 0.3);
+      border: 1px solid rgba(5, 150, 105, 0.3);
     }
 
-    /* リンク集 */
+    /* 8. クイックリンク集（03. QUICK_LINKS）のデザイン */
     .link-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -378,7 +390,7 @@
       transition: all 0.2s;
     }
 
-    /* リンク右端の -> をCSSで付与 */
+    /* リンク右端の -> 矢印をCSSで自動付与 */
     .link-item::after {
       content: "->";
     }
@@ -389,7 +401,7 @@
       color: var(--accent-green);
     }
 
-    /* フッター */
+    /* 9. フッター・スマホ画面向けのレスポンシブ調整 */
     .footer {
       border-top: 1px solid var(--border-color);
       padding: 32px 0;
@@ -400,7 +412,7 @@
       color: var(--text-muted);
     }
 
-    /* スマホ向け調整 */
+    /* 画面幅600px以下（スマホ等）での表示崩れ防止 */
     @media (max-width: 600px) {
       .terminal-body {
         padding: 20px;
@@ -414,7 +426,7 @@
 </head>
 <body>
 
-  <!-- ヘッダーナビゲーション -->
+  <!-- 【HTML】ヘッダーナビゲーション（メニュー項目やリンク先を変える場合はここを編集） -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="logo">INFO_DEPT</a>
@@ -427,7 +439,7 @@
   </header>
 
   <main class="container">
-    <!-- ヒーローセクション -->
+    <!-- 【HTML】ヒーローセクション（トップのターミナル画面。※打鍵アニメーションの文字は一番下の <script> 内で設定） -->
     <section class="hero">
       <div class="terminal-window">
         <div class="terminal-header">
@@ -451,7 +463,7 @@
       </div>
     </section>
 
-    <!-- セクション1: 概要 -->
+    <!-- 【HTML】セクション1: 概要（3つの紹介カードの内容を書き換えて使用） -->
     <section id="about" class="section">
       <h2 class="section-title"><span class="comment"></span> 01. ABOUT_US</h2>
       <div class="grid">
@@ -473,17 +485,18 @@
       </div>
     </section>
 
-    <!-- セクション2: スケジュール -->
+    <!-- 【HTML】セクション2: スケジュール（ボタンの data-target="〇〇" と、下の id="〇〇" を一致させると連動する） -->
     <section id="schedule" class="section">
       <h2 class="section-title"><span class="comment"></span> 02. SCHEDULE</h2>
       
+      <!-- 日程切り替えタブボタン -->
       <div class="tab-buttons">
         <button class="tab-btn active" data-target="day1">[Day 01] 04.05</button>
         <button class="tab-btn" data-target="day2">[Day 02] 04.12</button>
         <button class="tab-btn" data-target="day3">[Day 03] 04.19</button>
       </div>
 
-      <!-- Day 01 -->
+      <!-- Day 01 のスケジュール内容 -->
       <div id="day1" class="tab-panel active">
         <div class="schedule-item">
           <span class="time">13:00 - 14:00</span>
@@ -497,7 +510,7 @@
         </div>
       </div>
 
-      <!-- Day 02 -->
+      <!-- Day 02 のスケジュール内容 -->
       <div id="day2" class="tab-panel">
         <div class="schedule-item">
           <span class="time">13:30 - 15:00</span>
@@ -511,7 +524,7 @@
         </div>
       </div>
 
-      <!-- Day 03 -->
+      <!-- Day 03 のスケジュール内容 -->
       <div id="day3" class="tab-panel">
         <div class="schedule-item">
           <span class="time">14:00 - 16:00</span>
@@ -521,7 +534,7 @@
       </div>
     </section>
 
-    <!-- セクション3: クイックリンク -->
+    <!-- 【HTML】セクション3: クイックリンク（href="#" の「#」部分に実際のURLを入れて使用） -->
     <section id="links" class="section">
       <h2 class="section-title"><span class="comment"></span> 03. QUICK_LINKS</h2>
       <div class="link-grid">
@@ -532,49 +545,59 @@
     </section>
   </main>
 
+  <!-- 【HTML】フッター -->
   <footer class="footer">
     <div class="container">
       <p>/* Built with HTML, CSS / JS — Status: 200 OK */</p>
     </div>
   </footer>
 
+  <!-- 【JavaScript】動的機能の制御（①タイピング風アニメーション / ②スケジュール欄のタブ切り替え処理） -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // ① タイピングアニメーションの設定（表示したいコマンドやタイトルを変えたい場合は下の2行を編集）
       const cmdText = "ssh welcomKUT@year.2027";
       const titleText = "Welcom party";
+
       const cmdEl = document.getElementById("typed-cmd");
       const titleEl = document.getElementById("typed-title");
 
+      // 1行目（コマンド）を1文字ずつ打つ処理
       let i = 0;
       function typeCommand() {
         if (i < cmdText.length) {
           cmdEl.textContent += cmdText.charAt(i);
           i++;
-          setTimeout(typeCommand, 45);
+          setTimeout(typeCommand, 45); // 打つ速度（ミリ秒）
         } else {
-          setTimeout(typeTitle, 250);
+          setTimeout(typeTitle, 250);  // コマンド完了後、少し待ってタイトル開始
         }
       }
 
+      // 2行目（メインタイトル）を1文字ずつ打つ処理
       let j = 0;
       function typeTitle() {
         if (j < titleText.length) {
           titleEl.textContent += titleText.charAt(j);
           j++;
-          setTimeout(typeTitle, 70);
+          setTimeout(typeTitle, 70); // 打つ速度（ミリ秒）
         }
       }
 
+      // アニメーション実行開始
       typeCommand();
 
+      // ② スケジュールのタブ切り替え処理
       const tabButtons = document.querySelectorAll(".tab-btn");
       const tabPanels = document.querySelectorAll(".tab-panel");
 
       tabButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
+          // すべてのボタンとパネルから選択状態（active）を一旦外す
           tabButtons.forEach((b) => b.classList.remove("active"));
           tabPanels.forEach((p) => p.classList.remove("active"));
 
+          // クリックされたボタンと、対応するパネルに active を付与して表示
           btn.classList.add("active");
           const targetId = btn.getAttribute("data-target");
           document.getElementById(targetId).classList.add("active");
