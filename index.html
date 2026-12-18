@@ -20,7 +20,7 @@
       <p class="site-name">高知工科大学 情報学群 新入生歓迎会 2027</p>
       <nav class="site-nav" aria-label="ページ内目次">
         <ul>
-          <li><a href="#schedule">日程</a></li>
+          <li><a href="#schedule" target="_blank" rel="noopener noreferrer">日程</a></li>
           <li><a href="#guide">ご案内</a></li>
           <li><a href="#links">関連リンク</a></li>
         </ul>
@@ -35,6 +35,7 @@
         高知工科大学 情報学群へようこそ。新入生の皆さんをお迎えする歓迎会を、4月〇日に開きます。各日程の予定や持ち物～についてまとめています。
       </p>
       <p class="period">新入生歓迎会日程　2027年4月10日（土）・4月11日（日）</p>
+
     </section>
 
     <!-- 日程: 日付と時間割はここを編集 -->
@@ -72,6 +73,48 @@
           </li>
         </ul>
       </section>
+
+    <section>
+      <h2>持ち物</h2>
+      <ul class="two-col">
+        <li>携帯電話</li>
+        <li>化粧品</li>
+        <li>充電器</li>
+        <li>歯磨きセット</li>
+        <li>ハンカチ，タオル</li>
+        <li>ティッシュ</li>
+        <li>常備薬</li>
+        <li>服３着</li>
+        <li>下着</li>
+        <li>筆記用具</li>
+        <li>入浴セット，バスタオル</li>
+        <li>シャンプー，リンス等</li>
+      </ul>
+      <p class="caution">※ドライヤーは持ってこないでください（電力が足りません）</p>
+      <p class="caution">※生ものの持ち込み不可</p>
+    </section>
+
+    <section>
+      <h2>推奨する服装</h2>
+      <ul>
+        <li>汚れてもいい服（野外炊事用）</li>
+        <li>パジャマ（着替え用衣類）</li>
+        <li>防寒具</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="caution">注意事項</h2>
+      <ol>
+        <li>合宿中，気分の悪くなった場合近くにいるスタッフに伝えてください</li>
+        <li>しおりは常に持っておくようにしてください</li>
+        <li>名札も常に身に着けてください</li>
+        <li>私物のドライヤーの使用は禁止です（スタッフが用意しているものを使用してください）</li>
+        <li>スタッフの誘導に従ってください</li>
+        <li>時間厳守です．遅れないよう，行動は速やかにお願いします</li>
+        <li>何かわからないことがあれば，スタッフ代表の＿＿に連絡してください</li>
+      </ol>
+    </section>
 
     <section>
       <h2>持ち物</h2>
@@ -154,5 +197,26 @@
       <p>2027年度 高知工科大学 情報学群 新入生歓迎会</p>
     </div>
   </footer>
+
+  <script>
+    function updateScheduleView() {
+      const scheduleOnly = window.location.hash === "#schedule";
+
+      document.body.classList.toggle("schedule-only", scheduleOnly);
+
+      if (scheduleOnly) {
+        requestAnimationFrame(() => {
+          document.getElementById("schedule")?.scrollIntoView();
+        });
+      }
+    }
+
+    updateScheduleView();
+    window.addEventListener("hashchange", updateScheduleView);
+
+    const scheduleOnly = window.location.hash === "#schedule";
+
+    document.body.classList.toggle("schedule-only", scheduleOnly);
+  </script>
 </body>
 </html>
