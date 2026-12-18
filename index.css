@@ -248,6 +248,15 @@
       line-height: 1.8;
     }
 
+    .caution {
+      color:rgb(255, 75, 0);
+    }
+    
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     /* 関連リンク */
     .links {
       margin: 0;
