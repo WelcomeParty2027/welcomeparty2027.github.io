@@ -20,7 +20,7 @@
       <p class="site-name">高知工科大学 情報学群 新入生歓迎会 2027</p>
       <nav class="site-nav" aria-label="ページ内目次">
         <ul>
-          <li><a href="#schedule">日程</a></li>
+          <li><a href="#schedule" target="_blank" rel="noopener noreferrer">日程</a></li>
           <li><a href="#guide">ご案内</a></li>
           <li><a href="#links">関連リンク</a></li>
         </ul>
@@ -34,7 +34,7 @@
       <p class="lead">
         高知工科大学 情報学群へようこそ。新入生の皆さんをお迎えする歓迎会を、4月に3回に分けて開きます。まずは日程を見てみてください。
       </p>
-      <p class="period">会期: 2027年4月5日（月）・4月12日（月）・4月19日（月）</p>
+      <p class="period">会期: 2027年4月10日(土)・4月11日(日)</p>
     </section>
 
     <!-- 日程: 日付と時間割はここを編集 -->
@@ -166,5 +166,26 @@
       <p>2027年度 高知工科大学 情報学群 新入生歓迎会</p>
     </div>
   </footer>
+
+  <script>
+    function updateScheduleView() {
+      const scheduleOnly = window.location.hash === "#schedule";
+
+      document.body.classList.toggle("schedule-only", scheduleOnly);
+
+      if (scheduleOnly) {
+        requestAnimationFrame(() => {
+          document.getElementById("schedule")?.scrollIntoView();
+        });
+      }
+    }
+
+    updateScheduleView();
+    window.addEventListener("hashchange", updateScheduleView);
+
+    const scheduleOnly = window.location.hash === "#schedule";
+
+    document.body.classList.toggle("schedule-only", scheduleOnly);
+  </script>
 </body>
 </html>

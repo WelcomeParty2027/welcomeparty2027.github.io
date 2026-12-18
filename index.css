@@ -317,3 +317,21 @@
         scroll-behavior: auto !important;
       }
     }
+
+    body.schedule-only .skip-link,
+    body.schedule-only .site-header,
+    body.schedule-only .hero,
+    body.schedule-only main > section:not(#schedule),
+    body.schedule-only footer {
+      display: none;
+    }
+
+    body.schedule-only #schedule {
+      margin-top: 2.5rem;
+      border-top: 0;
+    }
+
+    /* 通常のホーム画面では日程を非表示 */
+    body:not(.schedule-only) #schedule {
+      display: none;
+    }
