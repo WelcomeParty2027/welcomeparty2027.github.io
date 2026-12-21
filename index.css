@@ -323,6 +323,13 @@
       }
     }
 
+body.schedule-only .skip-link,
+    body.schedule-only .hero,
+    body.schedule-only main > section:not(#schedule),
+    body.schedule-only footer {
+      display: none;
+    }
+
     body.schedule-only .site-name,
     body.schedule-only .home-nav,
     body:not(.schedule-only) .schedule-nav {
