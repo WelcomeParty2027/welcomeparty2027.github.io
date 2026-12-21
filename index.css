@@ -318,11 +318,9 @@
       }
     }
 
-    body.schedule-only .skip-link,
-    body.schedule-only .site-header,
-    body.schedule-only .hero,
-    body.schedule-only main > section:not(#schedule),
-    body.schedule-only footer {
+    body.schedule-only .site-name,
+    body.schedule-only .home-nav,
+    body:not(.schedule-only) .schedule-nav {
       display: none;
     }
 
