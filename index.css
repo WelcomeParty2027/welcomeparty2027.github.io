@@ -155,6 +155,11 @@
       letter-spacing: 0.03em;
     }
 
+    .photo {
+      width: 300px;
+      height: auto;
+    }
+
     /* 日程 */
     .day + .day {
       margin-top: 2.5rem;
