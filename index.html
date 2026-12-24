@@ -82,8 +82,18 @@
     </section>
 
     <section>
-      <h2>昨年の様子</h2>
-      <img class="photo" src="image.jpg/IMG_3433.JPG">
+      <h2>幡多の様子</h2>
+      <div class="slider">
+        <button id="prev-button" type="button" aria-label="前の写真">
+          &lt;
+        </button>
+
+        <img id="slider-image" class="photo" src="image.jpg/IMG_3433.JPG" alt="昨年の様子">
+
+        <button id="next-button" type="button" aria-label="次の写真">
+          &gt
+        </button>
+      </div>
     </section>
 
     <section>
@@ -136,6 +146,32 @@
     </div>
   </footer>
 
+<script>
+         const images = [
+        "image.jpg/IMG_3433.JPG",
+        "image.jpg/IMG_3435.JPG",
+        "image.jpg/IMG_3437.JPG",
+        "image.jpg/IMG_3446.JPG",
+        "image.jpg/IMG_3453.JPG",
+        "image.jpg/IMG_3455.JPG",
+        "image.jpg/IMG_5250.JPG"
+    ];
 
+    let currentIndex = 0;
+
+    const sliderImage = document.getElementById("slider-image");
+    const prevButton = document.getElementById("prev-button");
+    const nextButton = document.getElementById("next-button");
+
+    nextButton.addEventListener("click", function() {
+        currentIndex = (currentIndex + 1) % images.length;
+        sliderImage.src = images[currentIndex];
+    });
+
+    prevButton.addEventListener("click", function() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        sliderImage.src = images[currentIndex];
+    });
+  </script>
 </body>
 </html>
