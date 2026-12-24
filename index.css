@@ -363,28 +363,6 @@
       }
     }
 
-body.schedule-only .skip-link,
-    body.schedule-only .hero,
-    body.schedule-only main > section:not(#schedule),
-    body.schedule-only footer {
-      display: none;
-    }
-
-    body.schedule-only .site-name,
-    body.schedule-only .home-nav,
-    body:not(.schedule-only) .schedule-nav {
-      display: none;
-    }
-
-    body.schedule-only #schedule {
-      margin-top: 2.5rem;
-      border-top: 0;
-    }
-
-    /* 通常のホーム画面では日程を非表示 */
-    body:not(.schedule-only) #schedule {
-      display: none;
-    }
 
     const images = [
     "images/photo1.jpg",

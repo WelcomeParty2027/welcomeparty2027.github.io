@@ -20,13 +20,11 @@
       <p class="site-name">高知工科大学 情報学群 新入生歓迎会 2027</p>
       <nav class="site-nav" aria-label="ページ内目次">
         <ul class = "home-nav">
-          <li><a href="#schedule">日程</a></li>
+          <li><a href="schedule.html">日程</a></li>
           <li><a href="#guide">ご案内</a></li>
           <li><a href="#links">関連リンク</a></li>
         </ul>
-        <ul class = "schedule-nav">
-          <li><a href="./index.html">ホームに戻る</a></li>
-        </ul>
+
       </nav>
     </div>
   </header>
@@ -39,85 +37,6 @@
       </p>
       <p class="period">新入生歓迎会日程　2027年4月10日（土）・4月11日（日）</p>
 
-    </section>
-
-    <!-- 日程: 日付と時間割はここを編集 -->
-    <section id="schedule" aria-labelledby="schedule-title">
-      <h2 id="schedule-title">日程</h2>
-
-      <section class="day" aria-labelledby="day1-title">
-        <h3 class="day-title" id="day1-title"><span class="day-index">Day 1</span>4月10日（土）</h3>
-        <ul class="slots">
-          <li class="slot">
-            <span class="slot-time">11:00 - 14:00</span>
-            <span class="slot-name">幡多青少年自然の家へ移動</span>
-            <span class="slot-place">ROOM K101</span>
-          </li>
-          <li class="slot">
-            <span class="slot-time">14:15 - 16:00</span>
-            <span class="slot-name">カレー作り</span>
-            <span class="slot-place">HANDS-ON</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="day" aria-labelledby="day2-title">
-        <h3 class="day-title" id="day2-title"><span class="day-index">Day 2</span>4月12日（月）</h3>
-        <ul class="slots">
-          <li class="slot">
-            <span class="slot-time">13:30 - 15:00</span>
-            <span class="slot-name">オリエンテーション</span>
-            <span class="slot-place">HANDS-ON</span>
-          </li>
-          <li class="slot">
-            <span class="slot-time">15:15 - 16:30</span>
-            <span class="slot-name">先輩との座談会</span>
-            <span class="slot-place">FREE TALK</span>
-          </li>
-        </ul>
-      </section>
-    </section>
-
-    <section>
-      <h2>持ち物</h2>
-      <ul class="two-col">
-        <li>携帯電話</li>
-        <li>化粧品</li>
-        <li>充電器</li>
-        <li>歯磨きセット</li>
-        <li>ハンカチ，タオル</li>
-        <li>ティッシュ</li>
-        <li>常備薬</li>
-        <li>服３着</li>
-        <li>下着</li>
-        <li>筆記用具</li>
-        <li>入浴セット，バスタオル</li>
-        <li>シャンプー，リンス等</li>
-      </ul>
-      <p class="caution">※ドライヤーは持ってこないでください（電力が足りません）</p>
-      <p class="caution">※生ものの持ち込み不可</p>
-    </section>
-
-    <section>
-      <h2>推奨する服装</h2>
-      <ul>
-        <li>汚れてもいい服（野外炊事用）</li>
-        <li>パジャマ（着替え用衣類）</li>
-        <li>防寒具</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="caution">注意事項</h2>
-      <ol>
-        <li>合宿中，気分の悪くなった場合近くにいるスタッフに伝えてください</li>
-        <li>しおりは常に持っておくようにしてください</li>
-        <li>名札も常に身に着けてください</li>
-        <li>私物のドライヤーの使用は禁止です（スタッフが用意しているものを使用してください）</li>
-        <li>スタッフの誘導に従ってください</li>
-        <li>時間厳守です．遅れないよう，行動は速やかにお願いします</li>
-        <li>何かわからないことがあれば，スタッフ代表の＿＿に連絡してください</li>
-      </ol>
     </section>
 
     <section>
@@ -175,7 +94,6 @@
           &gt
         </button>
       </div>
-
     </section>
 
     <section>
@@ -228,22 +146,8 @@
     </div>
   </footer>
 
-  <script>
-    function updateScheduleView() {
-      const scheduleOnly = window.location.hash === "#schedule";
-      document.body.classList.toggle("schedule-only", scheduleOnly);
-
-      document.body.classList.toggle("schedule-only", scheduleOnly);
-
-      if (scheduleOnly) {
-        requestAnimationFrame(() => window.scrollTo(0, 0));
-      }
-    }
-
-    updateScheduleView();
-    window.addEventListener("hashchange", updateScheduleView);
-
-    const images = [
+<script>
+         const images = [
         "image.jpg/IMG_3433.JPG",
         "image.jpg/IMG_3435.JPG",
         "image.jpg/IMG_3437.JPG",
@@ -269,6 +173,5 @@
         sliderImage.src = images[currentIndex];
     });
   </script>
-
 </body>
 </html>
