@@ -163,12 +163,15 @@
     .slider {
       display: flex;
       align-items: center;
-      gap: 20px;
+      justify-content: center;
+      gap: clamp(0.5rem, 3vw, 1.25rem);
     }
 
     #slider-image {
-      width: 450px;
-      max-width: 80%;
+      flex: 1 1 450px;
+      width: 100%;
+      min-width: 0;
+      max-width: 450px;
       height: auto;
     }
 
@@ -230,7 +233,7 @@
 
     .slot {
       display: grid;
-      grid-template-columns: 8.5em 1fr auto;
+      grid-template-columns: 8.5em minmax(0, 1fr) auto;
       gap: 0.25rem 1.25rem;
       align-items: baseline;
       padding: 0.875rem 0;
@@ -248,13 +251,17 @@
     }
 
     .slot-name {
+      min-width: 0;
       font-weight: 500;
+      overflow-wrap: anywhere;
     }
 
     .slot-place {
+      min-width: 0;
       color: var(--ink-muted);
       font-size: 0.875rem;
       text-align: right;
+      overflow-wrap: anywhere;
     }
 
     /* ご案内 */
@@ -340,7 +347,7 @@
       margin: 0;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
       .hero {
         padding: 2.5rem 0 2.25rem;
       }
