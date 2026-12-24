@@ -116,66 +116,13 @@
         <li>私物のドライヤーの使用は禁止です（スタッフが用意しているものを使用してください）</li>
         <li>スタッフの誘導に従ってください</li>
         <li>時間厳守です．遅れないよう，行動は速やかにお願いします</li>
-        <li>何かわからないことがあれば，スタッフ代表の＿＿に連絡してください</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>持ち物</h2>
-      <ul class="two-col">
-        <li>携帯電話</li>
-        <li>化粧品</li>
-        <li>充電器</li>
-        <li>歯磨きセット</li>
-        <li>ハンカチ，タオル</li>
-        <li>ティッシュ</li>
-        <li>常備薬</li>
-        <li>服３着</li>
-        <li>下着</li>
-        <li>筆記用具</li>
-        <li>入浴セット，バスタオル</li>
-        <li>シャンプー，リンス等</li>
-      </ul>
-      <p class="caution">※ドライヤーは持ってこないでください（電力が足りません）</p>
-      <p class="caution">※生ものの持ち込み不可</p>
-    </section>
-
-    <section>
-      <h2>推奨する服装</h2>
-      <ul>
-        <li>汚れてもいい服（野外炊事用）</li>
-        <li>パジャマ（着替え用衣類）</li>
-        <li>防寒具</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="caution">注意事項</h2>
-      <ol>
-        <li>合宿中，気分の悪くなった場合近くにいるスタッフに伝えてください</li>
-        <li>しおりは常に持っておくようにしてください</li>
-        <li>名札も常に身に着けてください</li>
-        <li>私物のドライヤーの使用は禁止です（スタッフが用意しているものを使用してください）</li>
-        <li>スタッフの誘導に従ってください</li>
-        <li>時間厳守です．遅れないよう，行動は速やかにお願いします</li>
         <li>何かわからないことがあれば，スタッフ代表の打越千晶に連絡してください</li>
       </ol>
     </section>
 
     <section>
-      <h2>幡多の様子</h2>
-      <div class="slider">
-        <button id="prev-button" type="button" aria-label="前の写真">
-          &lt;
-        </button>
-
-        <img id="slider-image" class="photo" src="image.jpg/IMG_3433.JPG" alt="昨年の様子">
-
-        <button id="next-button" type="button" aria-label="次の写真">
-          &gt
-        </button>
-      </div>
-
+      <h2>昨年の様子</h2>
+      <img class="photo" src="image.jpg/IMG_3433.JPG">
     </section>
 
     <section>
@@ -242,33 +189,7 @@
 
     updateScheduleView();
     window.addEventListener("hashchange", updateScheduleView);
-
-    const images = [
-        "image.jpg/IMG_3433.JPG",
-        "image.jpg/IMG_3435.JPG",
-        "image.jpg/IMG_3437.JPG",
-        "image.jpg/IMG_3446.JPG",
-        "image.jpg/IMG_3453.JPG",
-        "image.jpg/IMG_3455.JPG",
-        "image.jpg/IMG_5250.JPG"
-    ];
-
-    let currentIndex = 0;
-
-    const sliderImage = document.getElementById("slider-image");
-    const prevButton = document.getElementById("prev-button");
-    const nextButton = document.getElementById("next-button");
-
-    nextButton.addEventListener("click", function() {
-        currentIndex = (currentIndex + 1) % images.length;
-        sliderImage.src = images[currentIndex];
-    });
-
-    prevButton.addEventListener("click", function() {
-        currentIndex = (currentIndex - 1 + images.length) % images.length;
-        sliderImage.src = images[currentIndex];
-    });
   </script>
-
+  
 </body>
 </html>
