@@ -160,6 +160,46 @@
       height: auto;
     }
 
+    .slider {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #slider-image {
+      width: 450px;
+      max-width: 80%;
+      height: auto;
+    }
+
+    #prev-button,
+    #next-button {
+      width: 50px;
+      height: 50px;
+
+      border: 2px solid #333;
+      border-radius: 50%;
+
+      background-color: transparent;
+      color: #333;
+
+      font-size: 24px;
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      flex-shrink: 0;
+    }
+
+    #prev-button:hover,
+    #next-button:hover {
+      background-color: #333;
+      color: white;
+    }
+    
+
     /* 日程 */
     .day + .day {
       margin-top: 2.5rem;
@@ -345,3 +385,20 @@ body.schedule-only .skip-link,
     body:not(.schedule-only) #schedule {
       display: none;
     }
+
+    const images = [
+    "images/photo1.jpg",
+    "images/photo2.jpg",
+    "images/photo3.jpg"
+    ];
+
+    let currentIndex = 0;
+
+    const sliderImage = document.getElementById("slider-image");
+    const nextButton = document.getElementById("next-button");
+
+    nextButton.addEventListener("click", function() {
+        currentIndex = (currentIndex + 1) % images.length;
+
+        sliderImage.src = images[currentIndex];
+    });
