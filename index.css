@@ -362,21 +362,3 @@
         scroll-behavior: auto !important;
       }
     }
-
-
-    const images = [
-    "images/photo1.jpg",
-    "images/photo2.jpg",
-    "images/photo3.jpg"
-    ];
-
-    let currentIndex = 0;
-
-    const sliderImage = document.getElementById("slider-image");
-    const nextButton = document.getElementById("next-button");
-
-    nextButton.addEventListener("click", function() {
-        currentIndex = (currentIndex + 1) % images.length;
-
-        sliderImage.src = images[currentIndex];
-    });
